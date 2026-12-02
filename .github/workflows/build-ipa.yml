@@ -12,8 +12,9 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
-    timeout-minutes: 20
+    # ARM64 池（macos-14/15）近期容量紧张，用 Intel runner 更稳定
+    runs-on: macos-15-intel
+    timeout-minutes: 30
 
     steps:
       - name: Checkout
