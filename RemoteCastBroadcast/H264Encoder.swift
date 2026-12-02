@@ -143,8 +143,8 @@ final class H264Encoder {
             guard nalLength > 0, offset + 4 + nalLength <= totalLength else { break }
 
             result.append(contentsOf: [0x00, 0x00, 0x00, 0x01])
-            let nalStart = baseAddress.advanced(by: offset + 4).assumingMemoryBound(to: UInt8.self)
-            result.append(nalStart, count: nalLength)
+            let nalStart = baseAddress.advanced(by: offset + 4)
+            result.append(Data(bytes: nalStart, count: nalLength))
             offset += 4 + nalLength
         }
 
