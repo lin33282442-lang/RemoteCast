@@ -1,496 +1,503 @@
 // !$*UTF8*$!
 {
-	"A00000000000000000000001" = {
-		"isa" = "PBXFileReference";
-		"lastKnownFileType" = "sourcecode.swift";
-		"path" = "RemoteCastApp.swift";
-		"sourceTree" = "<group>";
+	"archiveVersion" = 1;
+	"classes" = {
 	};
-	"A00000000000000000000002" = {
-		"isa" = "PBXFileReference";
-		"lastKnownFileType" = "sourcecode.swift";
-		"path" = "ContentView.swift";
-		"sourceTree" = "<group>";
-	};
-	"A00000000000000000000003" = {
-		"isa" = "PBXFileReference";
-		"lastKnownFileType" = "sourcecode.swift";
-		"path" = "BroadcastPicker.swift";
-		"sourceTree" = "<group>";
-	};
-	"A00000000000000000000004" = {
-		"isa" = "PBXFileReference";
-		"lastKnownFileType" = "sourcecode.swift";
-		"path" = "CastProtocol.swift";
-		"sourceTree" = "<group>";
-	};
-	"A00000000000000000000005" = {
-		"isa" = "PBXFileReference";
-		"lastKnownFileType" = "sourcecode.swift";
-		"path" = "CastConfig.swift";
-		"sourceTree" = "<group>";
-	};
-	"A00000000000000000000006" = {
-		"isa" = "PBXFileReference";
-		"lastKnownFileType" = "sourcecode.swift";
-		"path" = "CastSender.swift";
-		"sourceTree" = "<group>";
-	};
-	"A00000000000000000000007" = {
-		"isa" = "PBXFileReference";
-		"lastKnownFileType" = "sourcecode.swift";
-		"path" = "DeviceInfo.swift";
-		"sourceTree" = "<group>";
-	};
-	"A00000000000000000000008" = {
-		"isa" = "PBXFileReference";
-		"lastKnownFileType" = "sourcecode.swift";
-		"path" = "BroadcastHandler.swift";
-		"sourceTree" = "<group>";
-	};
-	"A00000000000000000000009" = {
-		"isa" = "PBXFileReference";
-		"lastKnownFileType" = "sourcecode.swift";
-		"path" = "H264Encoder.swift";
-		"sourceTree" = "<group>";
-	};
-	"A0000000000000000000000A" = {
-		"isa" = "PBXFileReference";
-		"lastKnownFileType" = "text.plist.xml";
-		"path" = "Info.plist";
-		"sourceTree" = "<group>";
-	};
-	"A0000000000000000000000B" = {
-		"isa" = "PBXFileReference";
-		"lastKnownFileType" = "text.plist.entitlements";
-		"path" = "RemoteCast.entitlements";
-		"sourceTree" = "<group>";
-	};
-	"A0000000000000000000000C" = {
-		"isa" = "PBXFileReference";
-		"lastKnownFileType" = "text.plist.xml";
-		"path" = "Info.plist";
-		"sourceTree" = "<group>";
-	};
-	"A0000000000000000000000D" = {
-		"isa" = "PBXFileReference";
-		"lastKnownFileType" = "text.plist.entitlements";
-		"path" = "RemoteCastBroadcast.entitlements";
-		"sourceTree" = "<group>";
-	};
-	"A0000000000000000000000E" = {
-		"isa" = "PBXGroup";
-		"children" = (
-			"A00000000000000000000001",
-			"A00000000000000000000002",
-			"A00000000000000000000003",
-			"A0000000000000000000000A",
-			"A0000000000000000000000B",
-		);
-		"name" = "RemoteCast";
-		"path" = "RemoteCast";
-		"sourceTree" = "<group>";
-	};
-	"A0000000000000000000000F" = {
-		"isa" = "PBXGroup";
-		"children" = (
-			"A00000000000000000000004",
-			"A00000000000000000000005",
-			"A00000000000000000000006",
-			"A00000000000000000000007",
-		);
-		"name" = "Shared";
-		"path" = "Shared";
-		"sourceTree" = "<group>";
-	};
-	"A00000000000000000000010" = {
-		"isa" = "PBXGroup";
-		"children" = (
-			"A00000000000000000000008",
-			"A00000000000000000000009",
-			"A0000000000000000000000C",
-			"A0000000000000000000000D",
-		);
-		"name" = "RemoteCastBroadcast";
-		"path" = "RemoteCastBroadcast";
-		"sourceTree" = "<group>";
-	};
-	"A00000000000000000000011" = {
-		"isa" = "PBXFileReference";
-		"explicitFileType" = "wrapper.application";
-		"includeInIndex" = 0;
-		"path" = "RemoteCast.app";
-		"sourceTree" = "BUILT_PRODUCTS_DIR";
-	};
-	"A00000000000000000000012" = {
-		"isa" = "PBXFileReference";
-		"explicitFileType" = "app-extension";
-		"includeInIndex" = 0;
-		"path" = "RemoteCastBroadcast.appex";
-		"sourceTree" = "BUILT_PRODUCTS_DIR";
-	};
-	"A00000000000000000000013" = {
-		"isa" = "PBXGroup";
-		"children" = (
-			"A00000000000000000000011",
-			"A00000000000000000000012",
-		);
-		"name" = "Products";
-		"sourceTree" = "<group>";
-	};
-	"A00000000000000000000014" = {
-		"isa" = "PBXGroup";
-		"children" = (
-			"A0000000000000000000000E",
-			"A0000000000000000000000F",
-			"A00000000000000000000010",
-			"A00000000000000000000013",
-		);
-		"sourceTree" = "<group>";
-	};
-	"A00000000000000000000015" = {
-		"isa" = "PBXBuildFile";
-		"fileRef" = "A00000000000000000000001";
-	};
-	"A00000000000000000000016" = {
-		"isa" = "PBXBuildFile";
-		"fileRef" = "A00000000000000000000002";
-	};
-	"A00000000000000000000017" = {
-		"isa" = "PBXBuildFile";
-		"fileRef" = "A00000000000000000000003";
-	};
-	"A00000000000000000000018" = {
-		"isa" = "PBXBuildFile";
-		"fileRef" = "A00000000000000000000004";
-	};
-	"A00000000000000000000019" = {
-		"isa" = "PBXBuildFile";
-		"fileRef" = "A00000000000000000000005";
-	};
-	"A0000000000000000000001A" = {
-		"isa" = "PBXBuildFile";
-		"fileRef" = "A00000000000000000000006";
-	};
-	"A0000000000000000000001B" = {
-		"isa" = "PBXBuildFile";
-		"fileRef" = "A00000000000000000000007";
-	};
-	"A0000000000000000000001C" = {
-		"isa" = "PBXSourcesBuildPhase";
-		"buildActionMask" = 2147483647;
-		"files" = (
-			"A00000000000000000000015",
-			"A00000000000000000000016",
-			"A00000000000000000000017",
-			"A00000000000000000000018",
-			"A00000000000000000000019",
-			"A0000000000000000000001A",
-			"A0000000000000000000001B",
-		);
-		"runOnlyForDeploymentPostprocessing" = 0;
-	};
-	"A0000000000000000000001D" = {
-		"isa" = "PBXFrameworksBuildPhase";
-		"buildActionMask" = 2147483647;
-		"files" = (
-		);
-		"runOnlyForDeploymentPostprocessing" = 0;
-	};
-	"A0000000000000000000001E" = {
-		"isa" = "PBXResourcesBuildPhase";
-		"buildActionMask" = 2147483647;
-		"files" = (
-		);
-		"runOnlyForDeploymentPostprocessing" = 0;
-	};
-	"A0000000000000000000001F" = {
-		"isa" = "PBXBuildFile";
-		"fileRef" = "A00000000000000000000012";
-		"settings" = {
-			"ATTRIBUTES" = (
-				"RemoveHeadersOnCopy",
+	"objectVersion" = 56;
+	"objects" = {
+		"A00000000000000000000001" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "RemoteCastApp.swift";
+			"sourceTree" = "<group>";
+		};
+		"A00000000000000000000002" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ContentView.swift";
+			"sourceTree" = "<group>";
+		};
+		"A00000000000000000000003" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "BroadcastPicker.swift";
+			"sourceTree" = "<group>";
+		};
+		"A00000000000000000000004" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "CastProtocol.swift";
+			"sourceTree" = "<group>";
+		};
+		"A00000000000000000000005" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "CastConfig.swift";
+			"sourceTree" = "<group>";
+		};
+		"A00000000000000000000006" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "CastSender.swift";
+			"sourceTree" = "<group>";
+		};
+		"A00000000000000000000007" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "DeviceInfo.swift";
+			"sourceTree" = "<group>";
+		};
+		"A00000000000000000000008" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "BroadcastHandler.swift";
+			"sourceTree" = "<group>";
+		};
+		"A00000000000000000000009" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "H264Encoder.swift";
+			"sourceTree" = "<group>";
+		};
+		"A0000000000000000000000A" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.xml";
+			"path" = "Info.plist";
+			"sourceTree" = "<group>";
+		};
+		"A0000000000000000000000B" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.entitlements";
+			"path" = "RemoteCast.entitlements";
+			"sourceTree" = "<group>";
+		};
+		"A0000000000000000000000C" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.xml";
+			"path" = "Info.plist";
+			"sourceTree" = "<group>";
+		};
+		"A0000000000000000000000D" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.entitlements";
+			"path" = "RemoteCastBroadcast.entitlements";
+			"sourceTree" = "<group>";
+		};
+		"A0000000000000000000000E" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"A00000000000000000000001",
+				"A00000000000000000000002",
+				"A00000000000000000000003",
+				"A0000000000000000000000A",
+				"A0000000000000000000000B",
 			);
+			"name" = "RemoteCast";
+			"path" = "RemoteCast";
+			"sourceTree" = "<group>";
 		};
-	};
-	"A00000000000000000000020" = {
-		"isa" = "PBXCopyFilesBuildPhase";
-		"buildActionMask" = 2147483647;
-		"dstPath" = "";
-		"dstSubfolderSpec" = 13;
-		"files" = (
-			"A0000000000000000000001F",
-		);
-		"name" = "Embed App Extensions";
-		"runOnlyForDeploymentPostprocessing" = 0;
-	};
-	"A00000000000000000000021" = {
-		"isa" = "PBXBuildFile";
-		"fileRef" = "A00000000000000000000008";
-	};
-	"A00000000000000000000022" = {
-		"isa" = "PBXBuildFile";
-		"fileRef" = "A00000000000000000000009";
-	};
-	"A00000000000000000000023" = {
-		"isa" = "PBXBuildFile";
-		"fileRef" = "A00000000000000000000004";
-	};
-	"A00000000000000000000024" = {
-		"isa" = "PBXBuildFile";
-		"fileRef" = "A00000000000000000000005";
-	};
-	"A00000000000000000000025" = {
-		"isa" = "PBXBuildFile";
-		"fileRef" = "A00000000000000000000006";
-	};
-	"A00000000000000000000026" = {
-		"isa" = "PBXBuildFile";
-		"fileRef" = "A00000000000000000000007";
-	};
-	"A00000000000000000000027" = {
-		"isa" = "PBXSourcesBuildPhase";
-		"buildActionMask" = 2147483647;
-		"files" = (
-			"A00000000000000000000021",
-			"A00000000000000000000022",
-			"A00000000000000000000023",
-			"A00000000000000000000024",
-			"A00000000000000000000025",
-			"A00000000000000000000026",
-		);
-		"runOnlyForDeploymentPostprocessing" = 0;
-	};
-	"A00000000000000000000028" = {
-		"isa" = "PBXFrameworksBuildPhase";
-		"buildActionMask" = 2147483647;
-		"files" = (
-		);
-		"runOnlyForDeploymentPostprocessing" = 0;
-	};
-	"A00000000000000000000029" = {
-		"isa" = "XCBuildConfiguration";
-		"buildSettings" = {
-			"CODE_SIGN_STYLE" = "Automatic";
-			"CURRENT_PROJECT_VERSION" = 1;
-			"DEVELOPMENT_TEAM" = "TEAMID1234";
-			"GENERATE_INFOPLIST_FILE" = "NO";
-			"IPHONEOS_DEPLOYMENT_TARGET" = "15.0";
-			"MARKETING_VERSION" = "1.0.0";
-			"PRODUCT_NAME" = "$(TARGET_NAME)";
-			"SWIFT_VERSION" = "5.0";
-			"TARGETED_DEVICE_FAMILY" = "1,2";
-			"CODE_SIGN_ENTITLEMENTS" = "RemoteCast/RemoteCast.entitlements";
-			"INFOPLIST_FILE" = "RemoteCast/Info.plist";
-			"PRODUCT_BUNDLE_IDENTIFIER" = "com.remotecast.app";
-		};
-		"name" = "Debug";
-	};
-	"A0000000000000000000002A" = {
-		"isa" = "XCBuildConfiguration";
-		"buildSettings" = {
-			"CODE_SIGN_STYLE" = "Automatic";
-			"CURRENT_PROJECT_VERSION" = 1;
-			"DEVELOPMENT_TEAM" = "TEAMID1234";
-			"GENERATE_INFOPLIST_FILE" = "NO";
-			"IPHONEOS_DEPLOYMENT_TARGET" = "15.0";
-			"MARKETING_VERSION" = "1.0.0";
-			"PRODUCT_NAME" = "$(TARGET_NAME)";
-			"SWIFT_VERSION" = "5.0";
-			"TARGETED_DEVICE_FAMILY" = "1,2";
-			"CODE_SIGN_ENTITLEMENTS" = "RemoteCast/RemoteCast.entitlements";
-			"INFOPLIST_FILE" = "RemoteCast/Info.plist";
-			"PRODUCT_BUNDLE_IDENTIFIER" = "com.remotecast.app";
-		};
-		"name" = "Release";
-	};
-	"A0000000000000000000002B" = {
-		"isa" = "XCConfigurationList";
-		"buildConfigurations" = (
-			"A00000000000000000000029",
-			"A0000000000000000000002A",
-		);
-		"defaultConfigurationIsVisible" = 0;
-		"defaultConfigurationName" = "Release";
-	};
-	"A0000000000000000000002C" = {
-		"isa" = "XCBuildConfiguration";
-		"buildSettings" = {
-			"CODE_SIGN_STYLE" = "Automatic";
-			"CURRENT_PROJECT_VERSION" = 1;
-			"DEVELOPMENT_TEAM" = "TEAMID1234";
-			"GENERATE_INFOPLIST_FILE" = "NO";
-			"IPHONEOS_DEPLOYMENT_TARGET" = "15.0";
-			"MARKETING_VERSION" = "1.0.0";
-			"PRODUCT_NAME" = "$(TARGET_NAME)";
-			"SWIFT_VERSION" = "5.0";
-			"TARGETED_DEVICE_FAMILY" = "1,2";
-			"CODE_SIGN_ENTITLEMENTS" = "RemoteCastBroadcast/RemoteCastBroadcast.entitlements";
-			"INFOPLIST_FILE" = "RemoteCastBroadcast/Info.plist";
-			"PRODUCT_BUNDLE_IDENTIFIER" = "com.remotecast.app.RemoteCastBroadcast";
-		};
-		"name" = "Debug";
-	};
-	"A0000000000000000000002D" = {
-		"isa" = "XCBuildConfiguration";
-		"buildSettings" = {
-			"CODE_SIGN_STYLE" = "Automatic";
-			"CURRENT_PROJECT_VERSION" = 1;
-			"DEVELOPMENT_TEAM" = "TEAMID1234";
-			"GENERATE_INFOPLIST_FILE" = "NO";
-			"IPHONEOS_DEPLOYMENT_TARGET" = "15.0";
-			"MARKETING_VERSION" = "1.0.0";
-			"PRODUCT_NAME" = "$(TARGET_NAME)";
-			"SWIFT_VERSION" = "5.0";
-			"TARGETED_DEVICE_FAMILY" = "1,2";
-			"CODE_SIGN_ENTITLEMENTS" = "RemoteCastBroadcast/RemoteCastBroadcast.entitlements";
-			"INFOPLIST_FILE" = "RemoteCastBroadcast/Info.plist";
-			"PRODUCT_BUNDLE_IDENTIFIER" = "com.remotecast.app.RemoteCastBroadcast";
-		};
-		"name" = "Release";
-	};
-	"A0000000000000000000002E" = {
-		"isa" = "XCConfigurationList";
-		"buildConfigurations" = (
-			"A0000000000000000000002C",
-			"A0000000000000000000002D",
-		);
-		"defaultConfigurationIsVisible" = 0;
-		"defaultConfigurationName" = "Release";
-	};
-	"A0000000000000000000002F" = {
-		"isa" = "PBXNativeTarget";
-		"buildConfigurationList" = "A0000000000000000000002E";
-		"buildPhases" = (
-			"A00000000000000000000027",
-			"A00000000000000000000028",
-		);
-		"buildRules" = (
-		);
-		"dependencies" = (
-		);
-		"name" = "RemoteCastBroadcast";
-		"productName" = "RemoteCastBroadcast";
-		"productReference" = "A00000000000000000000012";
-		"productType" = "com.apple.product-type.app-extension";
-	};
-	"A00000000000000000000031" = {
-		"isa" = "PBXContainerItemProxy";
-		"containerPortal" = "A00000000000000000000037";
-		"proxyType" = 1;
-		"remoteGlobalIDString" = "A0000000000000000000002F";
-		"remoteInfo" = "RemoteCastBroadcast";
-	};
-	"A00000000000000000000032" = {
-		"isa" = "PBXTargetDependency";
-		"target" = "A0000000000000000000002F";
-		"targetProxy" = "A00000000000000000000031";
-	};
-	"A00000000000000000000033" = {
-		"isa" = "PBXNativeTarget";
-		"buildConfigurationList" = "A0000000000000000000002B";
-		"buildPhases" = (
-			"A0000000000000000000001C",
-			"A0000000000000000000001D",
-			"A0000000000000000000001E",
-			"A00000000000000000000020",
-		);
-		"buildRules" = (
-		);
-		"dependencies" = (
-			"A00000000000000000000032",
-		);
-		"name" = "RemoteCast";
-		"productName" = "RemoteCast";
-		"productReference" = "A00000000000000000000011";
-		"productType" = "com.apple.product-type.application";
-	};
-	"A00000000000000000000034" = {
-		"isa" = "XCBuildConfiguration";
-		"buildSettings" = {
-			"ALWAYS_SEARCH_USER_PATHS" = 0;
-			"CLANG_ENABLE_MODULES" = 1;
-			"CLANG_ENABLE_OBJC_ARC" = 1;
-			"CLANG_WARN_DOCUMENTATION_COMMENTS" = 1;
-			"CLANG_WARN_UNGUARDED_AVAILABILITY" = "WARN";
-			"COPY_PHASE_STRIP" = 0;
-			"GCC_NO_COMMON_BLOCKS" = 1;
-			"IPHONEOS_DEPLOYMENT_TARGET" = "15.0";
-			"SDKROOT" = "iphoneos";
-			"SWIFT_VERSION" = "5.0";
-			"TARGETED_DEVICE_FAMILY" = "1,2";
-			"DEBUG_INFORMATION_FORMAT" = "dwarf";
-			"ENABLE_TESTABILITY" = 1;
-			"GCC_OPTIMIZATION_LEVEL" = 0;
-			"GCC_PREPROCESSOR_DEFINITIONS" = (
-				"DEBUG=1",
-				"$(inherited)",
+		"A0000000000000000000000F" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"A00000000000000000000004",
+				"A00000000000000000000005",
+				"A00000000000000000000006",
+				"A00000000000000000000007",
 			);
-			"ONLY_ACTIVE_ARCH" = 1;
-			"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
-			"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+			"name" = "Shared";
+			"path" = "Shared";
+			"sourceTree" = "<group>";
 		};
-		"name" = "Debug";
-	};
-	"A00000000000000000000035" = {
-		"isa" = "XCBuildConfiguration";
-		"buildSettings" = {
-			"ALWAYS_SEARCH_USER_PATHS" = 0;
-			"CLANG_ENABLE_MODULES" = 1;
-			"CLANG_ENABLE_OBJC_ARC" = 1;
-			"CLANG_WARN_DOCUMENTATION_COMMENTS" = 1;
-			"CLANG_WARN_UNGUARDED_AVAILABILITY" = "WARN";
-			"COPY_PHASE_STRIP" = 0;
-			"GCC_NO_COMMON_BLOCKS" = 1;
-			"IPHONEOS_DEPLOYMENT_TARGET" = "15.0";
-			"SDKROOT" = "iphoneos";
-			"SWIFT_VERSION" = "5.0";
-			"TARGETED_DEVICE_FAMILY" = "1,2";
-			"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
-			"SWIFT_OPTIMIZATION_LEVEL" = "-O";
-			"SWIFT_COMPILATION_MODE" = "wholemodule";
+		"A00000000000000000000010" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"A00000000000000000000008",
+				"A00000000000000000000009",
+				"A0000000000000000000000C",
+				"A0000000000000000000000D",
+			);
+			"name" = "RemoteCastBroadcast";
+			"path" = "RemoteCastBroadcast";
+			"sourceTree" = "<group>";
 		};
-		"name" = "Release";
-	};
-	"A00000000000000000000036" = {
-		"isa" = "XCConfigurationList";
-		"buildConfigurations" = (
-			"A00000000000000000000034",
-			"A00000000000000000000035",
-		);
-		"defaultConfigurationIsVisible" = 0;
-		"defaultConfigurationName" = "Release";
-	};
-	"A00000000000000000000037" = {
-		"isa" = "PBXProject";
-		"attributes" = {
-			"BuildIndependentTargetsInParallel" = 1;
-			"LastUpgradeCheck" = 1500;
-			"TargetAttributes" = {
-				"A00000000000000000000033" = {
-					"CreatedOnToolsVersion" = "15.0";
-				};
-				"A0000000000000000000002F" = {
-					"CreatedOnToolsVersion" = "15.0";
-				};
+		"A00000000000000000000011" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"includeInIndex" = 0;
+			"path" = "RemoteCast.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"A00000000000000000000012" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "app-extension";
+			"includeInIndex" = 0;
+			"path" = "RemoteCastBroadcast.appex";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"A00000000000000000000013" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"A00000000000000000000011",
+				"A00000000000000000000012",
+			);
+			"name" = "Products";
+			"sourceTree" = "<group>";
+		};
+		"A00000000000000000000014" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"A0000000000000000000000E",
+				"A0000000000000000000000F",
+				"A00000000000000000000010",
+				"A00000000000000000000013",
+			);
+			"sourceTree" = "<group>";
+		};
+		"A00000000000000000000015" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A00000000000000000000001";
+		};
+		"A00000000000000000000016" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A00000000000000000000002";
+		};
+		"A00000000000000000000017" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A00000000000000000000003";
+		};
+		"A00000000000000000000018" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A00000000000000000000004";
+		};
+		"A00000000000000000000019" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A00000000000000000000005";
+		};
+		"A0000000000000000000001A" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A00000000000000000000006";
+		};
+		"A0000000000000000000001B" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A00000000000000000000007";
+		};
+		"A0000000000000000000001C" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"A00000000000000000000015",
+				"A00000000000000000000016",
+				"A00000000000000000000017",
+				"A00000000000000000000018",
+				"A00000000000000000000019",
+				"A0000000000000000000001A",
+				"A0000000000000000000001B",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"A0000000000000000000001D" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"A0000000000000000000001E" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"A0000000000000000000001F" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A00000000000000000000012";
+			"settings" = {
+				"ATTRIBUTES" = (
+					"RemoveHeadersOnCopy",
+				);
 			};
 		};
-		"buildConfigurationList" = "A00000000000000000000036";
-		"compatibilityVersion" = "Xcode 14.0";
-		"developmentRegion" = "en";
-		"hasScannedForEncodings" = 0;
-		"knownRegions" = (
-			"en",
-			"Base",
-			"zh-Hans",
-		);
-		"mainGroup" = "A00000000000000000000014";
-		"productRefGroup" = "A00000000000000000000013";
-		"projectDirPath" = "";
-		"projectRoot" = "";
-		"targets" = (
-			"A00000000000000000000033",
-			"A0000000000000000000002F",
-		);
+		"A00000000000000000000020" = {
+			"isa" = "PBXCopyFilesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"dstPath" = "";
+			"dstSubfolderSpec" = 13;
+			"files" = (
+				"A0000000000000000000001F",
+			);
+			"name" = "Embed App Extensions";
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"A00000000000000000000021" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A00000000000000000000008";
+		};
+		"A00000000000000000000022" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A00000000000000000000009";
+		};
+		"A00000000000000000000023" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A00000000000000000000004";
+		};
+		"A00000000000000000000024" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A00000000000000000000005";
+		};
+		"A00000000000000000000025" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A00000000000000000000006";
+		};
+		"A00000000000000000000026" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A00000000000000000000007";
+		};
+		"A00000000000000000000027" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"A00000000000000000000021",
+				"A00000000000000000000022",
+				"A00000000000000000000023",
+				"A00000000000000000000024",
+				"A00000000000000000000025",
+				"A00000000000000000000026",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"A00000000000000000000028" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"A00000000000000000000029" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = 1;
+				"DEVELOPMENT_TEAM" = "TEAMID1234";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "15.0";
+				"MARKETING_VERSION" = "1.0.0";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_ENTITLEMENTS" = "RemoteCast/RemoteCast.entitlements";
+				"INFOPLIST_FILE" = "RemoteCast/Info.plist";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.remotecast.app";
+			};
+			"name" = "Debug";
+		};
+		"A0000000000000000000002A" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = 1;
+				"DEVELOPMENT_TEAM" = "TEAMID1234";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "15.0";
+				"MARKETING_VERSION" = "1.0.0";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_ENTITLEMENTS" = "RemoteCast/RemoteCast.entitlements";
+				"INFOPLIST_FILE" = "RemoteCast/Info.plist";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.remotecast.app";
+			};
+			"name" = "Release";
+		};
+		"A0000000000000000000002B" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"A00000000000000000000029",
+				"A0000000000000000000002A",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"A0000000000000000000002C" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = 1;
+				"DEVELOPMENT_TEAM" = "TEAMID1234";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "15.0";
+				"MARKETING_VERSION" = "1.0.0";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_ENTITLEMENTS" = "RemoteCastBroadcast/RemoteCastBroadcast.entitlements";
+				"INFOPLIST_FILE" = "RemoteCastBroadcast/Info.plist";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.remotecast.app.RemoteCastBroadcast";
+			};
+			"name" = "Debug";
+		};
+		"A0000000000000000000002D" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = 1;
+				"DEVELOPMENT_TEAM" = "TEAMID1234";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "15.0";
+				"MARKETING_VERSION" = "1.0.0";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_ENTITLEMENTS" = "RemoteCastBroadcast/RemoteCastBroadcast.entitlements";
+				"INFOPLIST_FILE" = "RemoteCastBroadcast/Info.plist";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.remotecast.app.RemoteCastBroadcast";
+			};
+			"name" = "Release";
+		};
+		"A0000000000000000000002E" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"A0000000000000000000002C",
+				"A0000000000000000000002D",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"A0000000000000000000002F" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "A0000000000000000000002E";
+			"buildPhases" = (
+				"A00000000000000000000027",
+				"A00000000000000000000028",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+			);
+			"name" = "RemoteCastBroadcast";
+			"productName" = "RemoteCastBroadcast";
+			"productReference" = "A00000000000000000000012";
+			"productType" = "com.apple.product-type.app-extension";
+		};
+		"A00000000000000000000031" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "A00000000000000000000037";
+			"proxyType" = 1;
+			"remoteGlobalIDString" = "A0000000000000000000002F";
+			"remoteInfo" = "RemoteCastBroadcast";
+		};
+		"A00000000000000000000032" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "A0000000000000000000002F";
+			"targetProxy" = "A00000000000000000000031";
+		};
+		"A00000000000000000000033" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "A0000000000000000000002B";
+			"buildPhases" = (
+				"A0000000000000000000001C",
+				"A0000000000000000000001D",
+				"A0000000000000000000001E",
+				"A00000000000000000000020",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				"A00000000000000000000032",
+			);
+			"name" = "RemoteCast";
+			"productName" = "RemoteCast";
+			"productReference" = "A00000000000000000000011";
+			"productType" = "com.apple.product-type.application";
+		};
+		"A00000000000000000000034" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"ALWAYS_SEARCH_USER_PATHS" = 0;
+				"CLANG_ENABLE_MODULES" = 1;
+				"CLANG_ENABLE_OBJC_ARC" = 1;
+				"CLANG_WARN_DOCUMENTATION_COMMENTS" = 1;
+				"CLANG_WARN_UNGUARDED_AVAILABILITY" = "WARN";
+				"COPY_PHASE_STRIP" = 0;
+				"GCC_NO_COMMON_BLOCKS" = 1;
+				"IPHONEOS_DEPLOYMENT_TARGET" = "15.0";
+				"SDKROOT" = "iphoneos";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ENABLE_TESTABILITY" = 1;
+				"GCC_OPTIMIZATION_LEVEL" = 0;
+				"GCC_PREPROCESSOR_DEFINITIONS" = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				"ONLY_ACTIVE_ARCH" = 1;
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+			};
+			"name" = "Debug";
+		};
+		"A00000000000000000000035" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"ALWAYS_SEARCH_USER_PATHS" = 0;
+				"CLANG_ENABLE_MODULES" = 1;
+				"CLANG_ENABLE_OBJC_ARC" = 1;
+				"CLANG_WARN_DOCUMENTATION_COMMENTS" = 1;
+				"CLANG_WARN_UNGUARDED_AVAILABILITY" = "WARN";
+				"COPY_PHASE_STRIP" = 0;
+				"GCC_NO_COMMON_BLOCKS" = 1;
+				"IPHONEOS_DEPLOYMENT_TARGET" = "15.0";
+				"SDKROOT" = "iphoneos";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"SWIFT_COMPILATION_MODE" = "wholemodule";
+			};
+			"name" = "Release";
+		};
+		"A00000000000000000000036" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"A00000000000000000000034",
+				"A00000000000000000000035",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"A00000000000000000000037" = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"BuildIndependentTargetsInParallel" = 1;
+				"LastUpgradeCheck" = 1500;
+				"TargetAttributes" = {
+					"A00000000000000000000033" = {
+						"CreatedOnToolsVersion" = "15.0";
+					};
+					"A0000000000000000000002F" = {
+						"CreatedOnToolsVersion" = "15.0";
+					};
+				};
+			};
+			"buildConfigurationList" = "A00000000000000000000036";
+			"compatibilityVersion" = "Xcode 14.0";
+			"developmentRegion" = "en";
+			"hasScannedForEncodings" = 0;
+			"knownRegions" = (
+				"en",
+				"Base",
+				"zh-Hans",
+			);
+			"mainGroup" = "A00000000000000000000014";
+			"productRefGroup" = "A00000000000000000000013";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = (
+				"A00000000000000000000033",
+				"A0000000000000000000002F",
+			);
+		};
 	};
+	"rootObject" = "A00000000000000000000037";
 }

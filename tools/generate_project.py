@@ -236,8 +236,17 @@ project_id = new(project)
 proxy_obj = objects[proxy]
 proxy_obj["containerPortal"] = project_id
 
+# pbxproj 顶层结构：Xcode 要求 archiveVersion / objectVersion / objects / rootObject
+# 缺这些字段会报 "Project file was written by an unsupported Xcode version (0)"
+root = {
+    "archiveVersion": 1,
+    "classes": {},
+    "objectVersion": 56,   # Xcode 14+
+    "objects": objects,
+    "rootObject": project_id,
+}
 header = "// !$*UTF8*$!\n"
-output = header + dump(objects) + "\n"
+output = header + dump(root) + "\n"
 out_path = os.path.join(ROOT, "RemoteCast.xcodeproj", "project.pbxproj")
 os.makedirs(os.path.dirname(out_path), exist_ok=True)
 with open(out_path, "w", encoding="utf-8") as f:
