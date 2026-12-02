@@ -47,7 +47,32 @@ def recv_exact(sock: socket.socket, size: int) -> bytes:
 def find_ffplay(explicit: str | None) -> str | None:
     if explicit:
         return explicit if os.path.isfile(explicit) else None
-    return shutil.which("ffplay")
+    found = shutil.which("ffplay")
+    if found:
+        return found
+    # start.py 自动下载的 ffplay 放在 Receiver/bin/ 下
+    local = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bin", "ffplay.exe")
+    return local if os.path.isfile(local) else None
+
+
+def lan_ips() -> list[str]:
+    """列出本机局域网 IPv4，方便在手机端填写"""
+    ips: set[str] = set()
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        ips.add(s.getsockname()[0])
+        s.close()
+    except OSError:
+        pass
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            ip = info[4][0]
+            if not ip.startswith("127."):
+                ips.add(ip)
+    except OSError:
+        pass
+    return sorted(ips)
 
 
 def main() -> int:
@@ -60,11 +85,18 @@ def main() -> int:
 
     ffplay = None if args.no_play else find_ffplay(args.ffplay)
     proc = None
-    if args.no_play and not ffplay:
-        print("[提示] 未找到 ffplay，仅保存裸流（可用 --ffplay 指定路径）")
-    elif ffplay:
+    if args.no_play:
+        print("[提示] 已关闭实时预览，仅接收/录制数据")
+    elif not ffplay:
+        # 明确警告，避免"在收数据但没画面"的静默失败
+        print("[警告] 未找到 ffplay —— 将只接收数据，不会显示画面！")
+        print("       双击 start.bat 可自动下载安装，或用 --ffplay 指定路径")
+    else:
         cmd = [
             ffplay,
+            "-hide_banner",
+            "-loglevel", "error",
+            "-nostats",
             "-f", "h264",
             "-probesize", "32768",
             "-analyzeduration", "0",
@@ -86,7 +118,12 @@ def main() -> int:
     server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     server.bind(("0.0.0.0", args.port))
     server.listen(1)
+    ips = lan_ips()
     print(f"[就绪] 监听 0.0.0.0:{args.port}，等待手机连接...")
+    if ips:
+        print(f"[手机端] 请填写电脑 IP: {' 或 '.join(ips)}  (端口 {args.port})")
+    else:
+        print("[手机端] 未能自动识别局域网 IP，请用 ipconfig 查看")
 
     frame_count = 0
     keyframe_count = 0
@@ -128,6 +165,7 @@ def main() -> int:
                                 proc = None
                         if record_file:
                             record_file.write(payload)
+                            record_file.flush()  # 防止强制退出时丢数据
 
                     elif typ == 0x06:  # GOODBYE
                         print(f"[断开] 手机端结束投屏: {payload.decode('utf-8', 'ignore')}")

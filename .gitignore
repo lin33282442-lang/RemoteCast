@@ -1,0 +1,9 @@
+# start.py 自动下载的 ffplay 与临时包（约 115 MB，不入库）
+Receiver/bin/
+Receiver/_ffmpeg_download.zip
+Receiver/__pycache__/
+
+# 本地构建产物
+*.xcarchive/
+DerivedData/
+.DS_Store

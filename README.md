@@ -30,7 +30,7 @@ iPhone (iOS 15+)                       PC (Windows / macOS / Linux)
 | `RemoteCast/` | 主 App：SwiftUI 界面、广播选择器 |
 | `RemoteCastBroadcast/` | 广播上传扩展：抓屏 + H.264 编码 + 发送 |
 | `Shared/` | 两端共享：配置、协议包、TCP 发送器、设备信息 |
-| `Receiver/` | PC 端接收器 |
+| `Receiver/` | **电脑端**：双击 `start.bat` 即可（内含 `receiver.py`） |
 | `.github/workflows/build-ipa.yml` | GitHub Actions 云端编译配置 |
 | `tools/build_ipa.sh` | Mac 本地一键打包脚本 |
 | `PROTOCOL.md` | 协议规范 |
@@ -40,18 +40,18 @@ iPhone (iOS 15+)                       PC (Windows / macOS / Linux)
 
 ### 1. 电脑端启动接收器
 
-```bash
-cd Receiver
-python receiver.py
+**Windows：双击 `Receiver/start.bat`**，保持黑窗口开着。首次运行会自动下载 ffplay（约 115 MB，只需一次），不需要手动装 ffmpeg。
+
+窗口会直接打印手机该填的 IP：
+
+```
+[就绪] 监听 0.0.0.0:8899，等待手机连接...
+[手机端] 请填写电脑 IP: 192.168.50.21  (端口 8899)
 ```
 
-需要 ffmpeg 工具包中的 `ffplay`。若不在 PATH 中：
+也可用命令行：`cd Receiver && python receiver.py`。详见 [Receiver/README.md](Receiver/README.md)。
 
-```bash
-python receiver.py --ffplay "C:\ffmpeg\bin\ffplay.exe"
-```
-
-记录本机局域网 IP（手机要连这个地址）。
+> 首次运行 Windows 防火墙会弹窗，务必勾选允许「专用网络」。
 
 ### 2. 手机端编译安装
 
