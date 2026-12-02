@@ -1,0 +1,78 @@
+name: Build RemoteCast IPA
+
+# 在 Windows 上把整个 RemoteCast 目录传到 GitHub，
+# 触发方式：push 到 main/master，或在 Actions 页面手动点 Run workflow。
+# 构建完成后在 Artifacts 里下载 RemoteCast-TrollStore.zip。
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Xcode version
+        run: xcodebuild -version
+
+      - name: Install ldid
+        run: brew install ldid
+
+      # 不依赖 Apple Developer 账号：跳过 Xcode 签名，
+      # 归档后用 ldid 注入 entitlements 并 ad-hoc 签名，TrollStore 可直接安装。
+      - name: Build unsigned archive
+        run: |
+          xcodebuild \
+            -project RemoteCast.xcodeproj \
+            -scheme RemoteCast \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/RemoteCast.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            clean archive
+
+      - name: Package IPA with ldid
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/RemoteCast.xcarchive/Products/Applications/RemoteCast.app"
+          if [ ! -d "$APP" ]; then
+            echo "找不到归档产物: $APP"
+            exit 1
+          fi
+
+          STAGE="$RUNNER_TEMP/ipa/Payload"
+          mkdir -p "$STAGE"
+          cp -R "$APP" "$STAGE/RemoteCast.app"
+
+          # 主程序注入 App Group entitlements
+          ldid -SRemoteCast/RemoteCast.entitlements "$STAGE/RemoteCast.app/RemoteCast"
+
+          # 广播扩展同样注入
+          APPEX="$STAGE/RemoteCast.app/PlugIns/RemoteCastBroadcast.appex"
+          if [ -d "$APPEX" ]; then
+            ldid -SRemoteCastBroadcast/RemoteCastBroadcast.entitlements \
+              "$APPEX/RemoteCastBroadcast"
+          else
+            echo "警告: 未找到广播扩展，检查 Embed App Extensions 阶段"
+          fi
+
+          cd "$RUNNER_TEMP/ipa"
+          zip -qry "$GITHUB_WORKSPACE/RemoteCast.ipa" Payload
+          ls -lh "$GITHUB_WORKSPACE/RemoteCast.ipa"
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: RemoteCast-TrollStore
+          path: RemoteCast.ipa
+          if-no-files-found: error
+          retention-days: 30
