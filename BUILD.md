@@ -18,11 +18,23 @@
 
 `.github/workflows/build-ipa.yml` 做的事：
 
-1. 在 `macos-14` 云主机上用 `xcodebuild` 编译归档，**跳过 Xcode 签名**（不需要开发者账号）
+1. 在 `macos-15-intel` 云主机上用 `xcodebuild` 编译归档，**跳过 Xcode 签名**（不需要开发者账号）
 2. 用 `ldid` 给主程序和广播扩展注入 App Group entitlements 并做 ad-hoc 签名
 3. 打包成标准 IPA 作为构建产物上传
 
+> 使用 Intel runner 而非 ARM64（`macos-14/15`）：2026 年 11 月起 ARM64 池容量紧张，job 常在未执行任何步骤时就被取消。Intel 池更稳定。
+>
 > 公开仓库每月有 2000 分钟免费 macOS runner 额度，单次构建约 3-5 分钟，完全够用。
+
+### 已实测验证（2026-12-02）
+
+本仓库的构建已在 GitHub Actions 上跑通，产物 IPA 结构完整：
+- `Payload/RemoteCast.app/RemoteCast`（主程序）
+- `Payload/RemoteCast.app/PlugIns/RemoteCastBroadcast.appex`（广播扩展，已正确嵌入）
+- 主程序与扩展均已注入 `group.com.remotecast.app` App Group entitlements
+- 部署目标 iOS 15.0，最低系统要求满足
+
+直接下载最新成功构建的 Artifact 即可使用，本目录也附带了一份 `RemoteCast.ipa`。
 
 ## 方案 B：云 Mac 按小时租用
 
