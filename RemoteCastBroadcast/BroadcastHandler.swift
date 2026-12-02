@@ -47,17 +47,13 @@ class BroadcastHandler: RPBroadcastSampleHandler {
         case .video:
             guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
 
-            // 必须在回调线程内保留，异步队列使用后再释放
-            CVPixelBufferRetain(pixelBuffer)
+            // Swift 通过 ARC 自动管理 CoreFoundation 对象，无需手动 Retain/Release。
+            // 闭包捕获 pixelBuffer 会自动持有，异步编码期间保持有效。
             let pts = CMSampleBufferGetPresentationTimeStamp(sampleBuffer)
 
             videoQueue.async { [weak self] in
-                guard let self else {
-                    CVPixelBufferRelease(pixelBuffer)
-                    return
-                }
+                guard let self else { return }
                 self.handleVideo(pixelBuffer: pixelBuffer, pts: pts)
-                CVPixelBufferRelease(pixelBuffer)
             }
 
         case .audioApp, .audioMic:

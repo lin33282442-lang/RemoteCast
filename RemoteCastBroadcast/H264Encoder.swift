@@ -54,7 +54,7 @@ final class H264Encoder {
             session,
             imageBuffer: pixelBuffer,
             presentationTimeStamp: presentationTime,
-            duration: kCMTimeInvalid,
+            duration: .invalid,
             frameProperties: nil,
             sourceFrameRefcon: nil,
             infoFlagsOut: nil
@@ -63,7 +63,7 @@ final class H264Encoder {
 
     // MARK: - 编码回调
 
-    private static let outputCallback: VTCompressionOutputCallback = { refcon, status, _, sampleBuffer in
+    private static let outputCallback: VTCompressionOutputCallback = { refcon, _, status, _, sampleBuffer in
         guard let refcon, status == noErr, let sampleBuffer else { return }
         let encoder = Unmanaged<H264Encoder>.fromOpaque(refcon).takeUnretainedValue()
         encoder.handleEncoded(sampleBuffer: sampleBuffer)
@@ -96,7 +96,7 @@ final class H264Encoder {
     /// 从 CMVideoFormatDescription 取 SPS/PPS，转成 Annex-B
     private static func parameterSets(from description: CMVideoFormatDescription) -> Data {
         var result = Data()
-        var count: Int32 = 0
+        var count: Int = 0
         let status = CMVideoFormatDescriptionGetH264ParameterSetAtIndex(
             description, parameterSetIndex: 0,
             parameterSetPointerOut: nil, parameterSetSizeOut: nil,
@@ -104,7 +104,7 @@ final class H264Encoder {
         )
         guard status == noErr else { return result }
 
-        for index in 0..<Int(count) {
+        for index in 0..<count {
             var pointer: UnsafePointer<UInt8>?
             var size: Int = 0
             let s = CMVideoFormatDescriptionGetH264ParameterSetAtIndex(
@@ -143,7 +143,8 @@ final class H264Encoder {
             guard nalLength > 0, offset + 4 + nalLength <= totalLength else { break }
 
             result.append(contentsOf: [0x00, 0x00, 0x00, 0x01])
-            result.append(UnsafeRawPointer(baseAddress.advanced(by: offset + 4)), count: nalLength)
+            let nalStart = baseAddress.advanced(by: offset + 4).assumingMemoryBound(to: UInt8.self)
+            result.append(nalStart, count: nalLength)
             offset += 4 + nalLength
         }
 

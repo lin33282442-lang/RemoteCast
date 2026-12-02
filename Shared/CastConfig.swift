@@ -22,8 +22,8 @@ struct CastConfig: Codable {
 
     func save() {
         guard let data = try? JSONEncoder().encode(self),
-              let defaults = UserDefaults(suiteName: groupID) else { return }
-        defaults.set(data, forKey: storageKey)
+              let defaults = UserDefaults(suiteName: CastConfig.groupID) else { return }
+        defaults.set(data, forKey: CastConfig.storageKey)
         defaults.synchronize()
     }
 
